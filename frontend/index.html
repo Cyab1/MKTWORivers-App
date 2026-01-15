@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Two Rivers Fitness | Premium Gym Management</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="dark-mode">
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-text">Dark Mode</span>
+    </button>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <h1>🏋️ MK Two Rivers Fitness</h1>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#demo">Live Demo</a></li>
+                    <!-- <li><a href="#gallery">Gallery</a></li> -->
+                    <li><a href="#contact">Contact</a></li>
+
+                    <!--updated section -->
+                    <li><a href="pages/register.html">Register</a></li>
+                    <li><a href="pages/chat.html">Community Chat</a></li>
+                    <li><a href="pages/payment.html">Payment</a></li>
+                    <li><a href="#demo">System Demo</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <h2>Premium Gym Experience</h2>
+            <p style="max-width: 600px; margin: 0 auto 2rem; opacity: 0.9;">
+                Complete management system built for performance, scalability, and member engagement.
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <button class="demo-btn" style="background: var(--primary-red);" onclick="testAPI()">
+                    Test System
+                </button>
+                <button class="demo-btn" style="background: var(--accent-orange);" onclick="viewMembers()">
+                    View Demo
+                </button>
+            </div>
+        </section>
+
+        <!-- System Status -->
+        <section id="status">
+            <h2 style="margin-bottom: 1.5rem;">System Status</h2>
+            <div class="demo-section">
+                <div id="api-result" class="output-area">
+                    Testing connection...
+                </div>
+                <button class="demo-btn" style="background: var(--success); margin-top: 1rem;" onclick="testAllEndpoints()">
+                    Test All Endpoints
+                </button>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" style="margin-top: 4rem;">
+            <h2 style="margin-bottom: 2rem;">Complete Feature Set</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">👤</div>
+                    <h3>Member Management</h3>
+                    <p>Full registration, tier management (Basic/Silver/Gold), profile tracking, and automated onboarding.</p>
+                    <button class="demo-btn" onclick="registerMember()" style="background: var(--medium-gray); margin-top: 1rem;">
+                        Test Registration
+                    </button>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3>Class Booking System</h3>
+                    <p>Real-time scheduling, waitlist management, automated reminders, and capacity tracking.</p>
+                    <button class="demo-btn" onclick="bookClass()" style="background: var(--medium-gray); margin-top: 1rem;">
+                        Test Booking
+                    </button>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Payment Processing</h3>
+                    <p>Paystack integration for secure payments, recurring subscriptions, and financial reporting.</p>
+                    <button class="demo-btn" onclick="simulatePayment()" style="background: var(--medium-gray); margin-top: 1rem;">
+                        Test Payment
+                    </button>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>QR Code Scanner</h3>
+                    <p>Equipment check-in, workout logging, attendance tracking, and maintenance alerts.</p>
+                    <button class="demo-btn" onclick="simulateQRScan()" style="background: var(--medium-gray); margin-top: 1rem;">
+                        Test Scanner
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Demo -->
+        <section id="demo" style="margin-top: 4rem;">
+            <h2 style="margin-bottom: 1.5rem;">Live System Demo</h2>
+            <div class="demo-section">
+                <p>Test the complete system functionality:</p>
+                
+                <div class="demo-buttons">
+                    <button class="demo-btn" onclick="viewMembers()" style="background: var(--primary-red);">
+                        👥 Members
+                    </button>
+                    <button class="demo-btn" onclick="viewClasses()" style="background: var(--accent-orange);">
+                        📅 Classes
+                    </button>
+                    <button class="demo-btn" onclick="viewAdminDashboard()" style="background: var(--success);">
+                        👑 Admin Dashboard
+                    </button>
+                    <button class="demo-btn" onclick="viewLeaderboard()" style="background: var(--warning);">
+                        🏆 Leaderboard
+                    </button>
+                    <button class="demo-btn" onclick="viewNews()" style="background: var(--medium-gray);">
+                        📰 News & Events
+                    </button>
+                    <button class="demo-btn" onclick="viewPaymentPlans()" style="background: #8b5cf6;">
+                        💰 Payment Plans
+                    </button>
+                </div>
+                
+                <div id="demo-output" class="output-area">
+                    Select a feature to test. All buttons are fully functional.
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram Gallery -->
+        <section id="gallery" style="margin-top: 4rem;">
+            <h2 style="margin-bottom: 1.5rem;">Gallery</h2>
+            <p style="margin-bottom: 1rem; opacity: 0.8;">Photos from MK Two Rivers Fitness</p>
+            <div class="instagram-gallery">
+                <!-- These would be actual Instagram photos in production -->
+                <img src="https://images.unsplash.com/photo-1534367507877-0edd93bd013b?auto=format&fit=crop&w=500" alt="Gym Equipment">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=500" alt="Training Session">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500" alt="Fitness Class">
+                <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=500" alt="Weight Training">
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <div>
+                <h3>MK Two Rivers Fitness</h3>
+                <p>Complete gym management solution built with modern architecture.</p>
+            </div>
+            
+            <div>
+                <h3>Social Media</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/mktworiversfitness/" class="social-link" target="_blank">
+                        Instagram
+                    </a>
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">WhatsApp</a>
+                </div>
+            </div>
+            
+            <div>
+                <h3>System Info</h3>
+                <p>Backend: Node.js + Express</p>
+                <p>Database: AWS DynamoDB</p>
+                <p>Hosting: AWS Amplify</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
+

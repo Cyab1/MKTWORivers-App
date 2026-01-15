@@ -1,0 +1,12 @@
+{
+  "name": "mktworivers-frontend",
+  "version": "1.0.0",
+  "description": "Professional gym management frontend",
+  "scripts": {
+    "start": "live-server --port=3000",
+    "build": "echo 'Build complete'"
+  },
+  "dependencies": {
+    "live-server": "^1.2.2"
+  }
+}

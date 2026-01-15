@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment - MK Two Rivers</title>
+    <style>
+      body {
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 600px;
+        margin: 50px auto;
+        background: #2a2b2c;
+        padding: 30px;
+        border-radius: 15px;
+        border: 2px solid #ff5f07;
+      }
+      .payment-card {
+        background: #1a1a1a;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+        border: 1px solid #444;
+      }
+      .payment-method {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: #2a2b2c;
+        margin: 10px 0;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .payment-method.selected {
+        border: 2px solid #ff5f07;
+      }
+      .coupon-input {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      input {
+        flex: 1;
+        padding: 12px;
+        background: #1a1a1a;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+      }
+      button {
+        padding: 15px 30px;
+        background: #ff5f07;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+      }
+      .success {
+        color: #10b981;
+        text-align: center;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2 style="color: #ff5f07; text-align: center">💰 Complete Payment</h2>
+
+      <div class="payment-card">
+        <h3>Order Summary</h3>
+        <p>Membership: <strong id="membership-tier">Silver</strong></p>
+        <p>Amount: <strong id="amount">R199.00</strong> / month</p>
+        <p>Billing: Monthly recurring</p>
+      </div>
+
+      <div class="coupon-input">
+        <input type="text" id="coupon-code" placeholder="Enter coupon code" />
+        <button onclick="applyCoupon()" style="width: auto">Apply</button>
+      </div>
+
+      <h3>Select Payment Method</h3>
+      <div class="payment-method selected" onclick="selectPayment('card')">
+        <div style="font-size: 24px">💳</div>
+        <div>
+          <strong>Credit/Debit Card</strong>
+          <p>Visa, Mastercard, American Express</p>
+        </div>
+      </div>
+
+      <div class="payment-method" onclick="selectPayment('paystack')">
+        <div style="font-size: 24px">🇿🇦</div>
+        <div>
+          <strong>Paystack (South Africa)</strong>
+          <p>Secure local payment processing</p>
+        </div>
+      </div>
+
+      <div class="payment-method" onclick="selectPayment('bank')">
+        <div style="font-size: 24px">🏦</div>
+        <div>
+          <strong>Bank Transfer</strong>
+          <p>Direct deposit to MK Two Rivers account</p>
+        </div>
+      </div>
+
+      <div id="payment-result" class="success" style="display: none">
+        ✅ Payment successful! Redirecting to member portal...
+      </div>
+
+      <button onclick="processPayment()">Complete Payment R199.00</button>
+
+      <div style="text-align: center; margin-top: 30px">
+        <a href="/" style="color: #ff5f07">← Back to Home</a>
+        <!-- <a href="../index.html" style="color: #ff5f07">← Back to Home</a> -->
+      </div>
+    </div>
+
+    <script>
+      let selectedPayment = "card";
+
+      function selectPayment(method) {
+        selectedPayment = method;
+        document.querySelectorAll(".payment-method").forEach((pm) => {
+          pm.classList.remove("selected");
+        });
+        event.target.closest(".payment-method").classList.add("selected");
+      }
+
+      function applyCoupon() {
+        const coupon = document.getElementById("coupon-code").value;
+        if (coupon === "MKTRFITNESS") {
+          alert("🎉 Coupon applied! 15% discount added.");
+          document.getElementById("amount").textContent = "R169.15";
+        } else if (coupon) {
+          alert("Invalid coupon code");
+        }
+      }
+
+      function processPayment() {
+        const resultDiv = document.getElementById("payment-result");
+        resultDiv.style.display = "block";
+
+        // Simulate payment processing
+        setTimeout(() => {
+          resultDiv.innerHTML =
+            "✅ Payment successful!<br>Membership activated.<br>Redirecting to dashboard...";
+
+          // In production: Call Paystack API
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 2000);
+        }, 1500);
+      }
+    </script>
+  </body>
+</html>

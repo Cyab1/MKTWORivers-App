@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Chat - MK Two Rivers</title>
+    <style>
+      body {
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        display: flex;
+        height: 100vh;
+      }
+      .sidebar {
+        width: 300px;
+        background: #1a1a1a;
+        padding: 20px;
+        border-right: 2px solid #e63946;
+      }
+      .chat-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .chat-header {
+        background: #2a2b2c;
+        padding: 20px;
+        border-bottom: 2px solid #444;
+      }
+      .chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+      }
+      .message {
+        background: #2a2b2c;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border-left: 4px solid #ff5f07;
+      }
+      .message.sender {
+        background: #1a3a1a;
+        border-left-color: #10b981;
+      }
+      .input-area {
+        padding: 20px;
+        background: #1a1a1a;
+        display: flex;
+        gap: 10px;
+      }
+      input {
+        flex: 1;
+        padding: 15px;
+        background: #2a2b2c;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+      }
+      button {
+        padding: 15px 30px;
+        background: #ff5f07;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .room {
+        padding: 15px;
+        margin: 10px 0;
+        background: #2a2b2c;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .room.active {
+        background: #ff5f07;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2 style="color: #ff5f07">💬 Chat Rooms</h2>
+      <div class="room active" onclick="switchRoom('general')">
+        <strong>🏋️ General Chat</strong>
+        <p>All members welcome</p>
+      </div>
+      <div class="room" onclick="switchRoom('crossfit')">
+        <strong>⚡ CrossFit Crew</strong>
+        <p>WOD discussions</p>
+      </div>
+      <div class="room" onclick="switchRoom('yoga')">
+        <strong>🧘 Yoga Community</strong>
+        <p>Mindfulness & flexibility</p>
+      </div>
+      <div class="room" onclick="switchRoom('nutrition')">
+        <strong>🥗 Nutrition Tips</strong>
+        <p>Meal plans & recipes</p>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2 id="room-title">🏋️ General Chat</h2>
+        <p>Real-time community messaging</p>
+      </div>
+
+      <div class="chat-messages" id="messages">
+        <div class="message sender">
+          <strong>You (Gold Member):</strong>
+          <p>Anyone doing the 6am class tomorrow?</p>
+          <small>2 minutes ago</small>
+        </div>
+        <div class="message">
+          <strong>Sarah (Silver):</strong>
+          <p>I'll be there! Last week's HIIT was 🔥</p>
+          <small>1 minute ago</small>
+        </div>
+        <div class="message">
+          <strong>Mike (Trainer):</strong>
+          <p>Reminder: Bring water and towels!</p>
+          <small>Just now</small>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Type your message..."
+          onkeypress="handleKeyPress(event)"
+        />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      let currentRoom = "general";
+
+      function switchRoom(room) {
+        currentRoom = room;
+        document
+          .querySelectorAll(".room")
+          .forEach((r) => r.classList.remove("active"));
+        event.target.closest(".room").classList.add("active");
+
+        const titles = {
+          general: "🏋️ General Chat",
+          crossfit: "⚡ CrossFit Crew",
+          yoga: "🧘 Yoga Community",
+          nutrition: "🥗 Nutrition Tips",
+        };
+        document.getElementById("room-title").textContent = titles[room];
+
+        // In production: Load room messages via WebSocket
+        alert(`Switched to ${titles[room]} room`);
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("message-input");
+        const message = input.value.trim();
+
+        if (message) {
+          const messagesDiv = document.getElementById("messages");
+          const newMessage = document.createElement("div");
+          newMessage.className = "message sender";
+          newMessage.innerHTML = `
+                    <strong>You (Gold Member):</strong>
+                    <p>${message}</p>
+                    <small>Just now</small>
+                `;
+          messagesDiv.appendChild(newMessage);
+          input.value = "";
+
+          // Scroll to bottom
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+          // In production: Send via WebSocket to server
+          console.log(`Sent to ${currentRoom}: ${message}`);
+        }
+      }
+
+      function handleKeyPress(event) {
+        if (event.key === "Enter") {
+          sendMessage();
+        }
+      }
+    </script>
+  </body>
+</html>
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Chat - MK Two Rivers</title>
+    <style>
+      body {
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        display: flex;
+        height: 100vh;
+      }
+      .sidebar {
+        width: 300px;
+        background: #1a1a1a;
+        padding: 20px;
+        border-right: 2px solid #e63946;
+      }
+      .chat-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .chat-header {
+        background: #2a2b2c;
+        padding: 20px;
+        border-bottom: 2px solid #444;
+      }
+      .chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+      }
+      .message {
+        background: #2a2b2c;
+        padding: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border-left: 4px solid #ff5f07;
+      }
+      .message.sender {
+        background: #1a3a1a;
+        border-left-color: #10b981;
+      }
+      .input-area {
+        padding: 20px;
+        background: #1a1a1a;
+        display: flex;
+        gap: 10px;
+      }
+      input {
+        flex: 1;
+        padding: 15px;
+        background: #2a2b2c;
+        border: 1px solid #444;
+        color: white;
+        border-radius: 8px;
+      }
+      button {
+        padding: 15px 30px;
+        background: #ff5f07;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .room {
+        padding: 15px;
+        margin: 10px 0;
+        background: #2a2b2c;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .room.active {
+        background: #ff5f07;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2 style="color: #ff5f07">💬 Chat Rooms</h2>
+      <div class="room active" onclick="switchRoom('general')">
+        <strong>🏋️ General Chat</strong>
+        <p>All members welcome</p>
+      </div>
+      <div class="room" onclick="switchRoom('crossfit')">
+        <strong>⚡ CrossFit Crew</strong>
+        <p>WOD discussions</p>
+      </div>
+      <div class="room" onclick="switchRoom('yoga')">
+        <strong>🧘 Yoga Community</strong>
+        <p>Mindfulness & flexibility</p>
+      </div>
+      <div class="room" onclick="switchRoom('nutrition')">
+        <strong>🥗 Nutrition Tips</strong>
+        <p>Meal plans & recipes</p>
+      </div>
+    </div>
+
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2 id="room-title">🏋️ General Chat</h2>
+        <p>Real-time community messaging</p>
+      </div>
+
+      <div class="chat-messages" id="messages">
+        <div class="message sender">
+          <strong>You (Gold Member):</strong>
+          <p>Anyone doing the 6am class tomorrow?</p>
+          <small>2 minutes ago</small>
+        </div>
+        <div class="message">
+          <strong>Sarah (Silver):</strong>
+          <p>I'll be there! Last week's HIIT was 🔥</p>
+          <small>1 minute ago</small>
+        </div>
+        <div class="message">
+          <strong>Mike (Trainer):</strong>
+          <p>Reminder: Bring water and towels!</p>
+          <small>Just now</small>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <input
+          type="text"
+          id="message-input"
+          placeholder="Type your message..."
+          onkeypress="handleKeyPress(event)"
+        />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script>
+      let currentRoom = "general";
+
+      function switchRoom(room) {
+        currentRoom = room;
+        document
+          .querySelectorAll(".room")
+          .forEach((r) => r.classList.remove("active"));
+        event.target.closest(".room").classList.add("active");
+
+        const titles = {
+          general: "🏋️ General Chat",
+          crossfit: "⚡ CrossFit Crew",
+          yoga: "🧘 Yoga Community",
+          nutrition: "🥗 Nutrition Tips",
+        };
+        document.getElementById("room-title").textContent = titles[room];
+
+        // In production: Load room messages via WebSocket
+        alert(`Switched to ${titles[room]} room`);
+      }
+
+      function sendMessage() {
+        const input = document.getElementById("message-input");
+        const message = input.value.trim();
+
+        if (message) {
+          const messagesDiv = document.getElementById("messages");
+          const newMessage = document.createElement("div");
+          newMessage.className = "message sender";
+          newMessage.innerHTML = `
+                    <strong>You (Gold Member):</strong>
+                    <p>${message}</p>
+                    <small>Just now</small>
+                `;
+          messagesDiv.appendChild(newMessage);
+          input.value = "";
+
+          // Scroll to bottom
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+          // In production: Send via WebSocket to server
+          console.log(`Sent to ${currentRoom}: ${message}`);
+        }
+      }
+
+      function handleKeyPress(event) {
+        if (event.key === "Enter") {
+          sendMessage();
+        }
+      }
+    </script>
+  </body>
+</html> -->

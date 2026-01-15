@@ -1,0 +1,273 @@
+<!-- Footer Component -->
+<footer class="footer mt-auto">
+  <div class="container-fluid bg-dark text-light pt-5 pb-4">
+    <div class="container">
+      <div class="row">
+        <!-- Gym Information -->
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h5 class="text-uppercase fw-bold mb-4">
+            <i class="fas fa-water me-2" style="color: var(--accent-color)"></i>
+            MKTwoRivers Gym
+          </h5>
+          <p class="mb-3">
+            Your premier fitness destination offering state-of-the-art
+            facilities, expert trainers, and a supportive community for all
+            fitness levels.
+          </p>
+          <div class="social-links mt-4">
+            <a href="#" class="text-light me-3"
+              ><i class="fab fa-facebook fa-lg"></i
+            ></a>
+            <a href="#" class="text-light me-3"
+              ><i class="fab fa-twitter fa-lg"></i
+            ></a>
+            <a href="#" class="text-light me-3"
+              ><i class="fab fa-instagram fa-lg"></i
+            ></a>
+            <a href="#" class="text-light"
+              ><i class="fab fa-youtube fa-lg"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="text-uppercase fw-bold mb-4">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <a href="/" class="text-light text-decoration-none">Home</a>
+            </li>
+            <li class="mb-2">
+              <a href="/about" class="text-light text-decoration-none"
+                >About Us</a
+              >
+            </li>
+            <li class="mb-2">
+              <a href="/classes" class="text-light text-decoration-none"
+                >Classes</a
+              >
+            </li>
+            <li class="mb-2">
+              <a href="/memberships" class="text-light text-decoration-none"
+                >Memberships</a
+              >
+            </li>
+            <li class="mb-2">
+              <a href="/trainers" class="text-light text-decoration-none"
+                >Trainers</a
+              >
+            </li>
+            <li class="mb-2">
+              <a href="/contact" class="text-light text-decoration-none"
+                >Contact Us</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5 class="text-uppercase fw-bold mb-4">Contact Info</h5>
+          <ul class="list-unstyled">
+            <li class="mb-3">
+              <i
+                class="fas fa-map-marker-alt me-2"
+                style="color: var(--accent-color)"
+              ></i>
+              123 Fitness Street, Wellness City
+            </li>
+            <li class="mb-3">
+              <i
+                class="fas fa-phone me-2"
+                style="color: var(--accent-color)"
+              ></i>
+              (555) 123-4567
+            </li>
+            <li class="mb-3">
+              <i
+                class="fas fa-envelope me-2"
+                style="color: var(--accent-color)"
+              ></i>
+              info@mktworiversgym.com
+            </li>
+            <li class="mb-3">
+              <i
+                class="fas fa-clock me-2"
+                style="color: var(--accent-color)"
+              ></i>
+              Mon-Fri: 5:00 AM - 11:00 PM<br />
+              Sat-Sun: 6:00 AM - 10:00 PM
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5 class="text-uppercase fw-bold mb-4">Newsletter</h5>
+          <p>Subscribe to get updates on new classes and special offers.</p>
+          <div class="input-group mb-3">
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Your email"
+              id="newsletterEmail"
+            />
+            <button class="btn btn-primary" type="button" id="subscribeBtn">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+          <small class="text-muted"
+            >We respect your privacy. Unsubscribe at any time.</small
+          >
+        </div>
+      </div>
+
+      <hr class="bg-light mb-4" />
+
+      <!-- Bottom Footer -->
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-3 mb-md-0">
+          <p class="mb-0">&copy; 2024 MKTwoRivers Gym. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="/privacy" class="text-light text-decoration-none me-3"
+            >Privacy Policy</a
+          >
+          <a href="/terms" class="text-light text-decoration-none me-3"
+            >Terms of Service</a
+          >
+          <a href="/sitemap" class="text-light text-decoration-none">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+    color: #ecf0f1;
+  }
+
+  .footer a {
+    transition: all 0.3s ease;
+  }
+
+  .footer a:hover {
+    color: var(--accent-color) !important;
+    text-decoration: underline !important;
+  }
+
+  .social-links a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    transition: all 0.3s ease;
+  }
+
+  .social-links a:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .footer h5 {
+    color: var(--accent-color);
+    font-family: "Montserrat", sans-serif;
+    border-bottom: 2px solid rgba(52, 152, 219, 0.3);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+
+  .footer .input-group {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .footer .form-control {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  .footer .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .footer .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: var(--accent-color);
+    color: white;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+  }
+
+  .footer .btn-primary {
+    background-color: var(--accent-color);
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .footer .btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+  }
+
+  .footer hr {
+    opacity: 0.1;
+    margin: 2rem 0;
+  }
+
+  .footer .list-unstyled li {
+    margin-bottom: 10px;
+  }
+
+  .footer .list-unstyled i {
+    width: 20px;
+    text-align: center;
+  }
+</style>
+
+<script>
+  // Newsletter subscription
+  $(document).ready(function () {
+    $("#subscribeBtn").click(function () {
+      const email = $("#newsletterEmail").val();
+
+      if (!validateEmail(email)) {
+        alert("Please enter a valid email address");
+        return;
+      }
+
+      $.ajax({
+        url: "/api/newsletter/subscribe",
+        method: "POST",
+        data: { email: email },
+        success: function (response) {
+          if (response.success) {
+            alert("Thank you for subscribing to our newsletter!");
+            $("#newsletterEmail").val("");
+          } else {
+            alert(response.message || "Subscription failed. Please try again.");
+          }
+        },
+        error: function () {
+          alert("An error occurred. Please try again later.");
+        },
+      });
+    });
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    // Update copyright year
+    const currentYear = new Date().getFullYear();
+    $("footer .mb-0").text(
+      $("footer .mb-0").text().replace("2024", currentYear)
+    );
+  });
+</script>

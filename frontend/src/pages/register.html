@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - MK Two Rivers Fitness</title>
+    <style>
+      body {
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #2a2b2c;
+        padding: 30px;
+        border-radius: 15px;
+        border: 2px solid #e63946;
+      }
+      h2 {
+        color: #e63946;
+        text-align: center;
+      }
+      .form-group {
+        margin: 20px 0;
+      }
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #ff5f07;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #444;
+        border-radius: 8px;
+        background: #1a1a1a;
+        color: white;
+      }
+      .tier-options {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 20px 0;
+      }
+      .tier-card {
+        padding: 15px;
+        border: 2px solid #444;
+        border-radius: 10px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .tier-card.selected {
+        border-color: #ff5f07;
+        background: #1a1a1a;
+      }
+      .tier-card.basic {
+        border-color: gray;
+      }
+      .tier-card.silver {
+        border-color: silver;
+      }
+      .tier-card.gold {
+        border-color: gold;
+      }
+      button {
+        width: 100%;
+        padding: 15px;
+        background: #ff5f07;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 20px;
+      }
+      .qr-scanner {
+        margin: 30px 0;
+        text-align: center;
+      }
+      .scanner-box {
+        width: 300px;
+        height: 300px;
+        margin: 20px auto;
+        background: #1a1a1a;
+        border: 2px dashed #ff5f07;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>🎯 Member Registration</h2>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="fullName" placeholder="Enter your full name" />
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="+27 12 345 6789" />
+      </div>
+
+      <div class="form-group">
+        <label>Choose Membership Tier</label>
+        <div class="tier-options">
+          <div class="tier-card basic" onclick="selectTier('basic')">
+            <h3>Basic</h3>
+            <p>R99/month</p>
+            <small>Gym Access + Events</small>
+          </div>
+          <div class="tier-card silver selected" onclick="selectTier('silver')">
+            <h3>Silver</h3>
+            <p>R199/month</p>
+            <small>+ Classes + Chat</small>
+          </div>
+          <div class="tier-card gold" onclick="selectTier('gold')">
+            <h3>Gold</h3>
+            <p>R499/month</p>
+            <small>All Features</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-scanner">
+        <h3>📱 Scan Gym QR Code (Optional)</h3>
+        <p>Scan your membership card or equipment QR</p>
+        <div class="scanner-box" onclick="scanQRCode()">📷</div>
+        <p id="scan-result">Ready to scan...</p>
+      </div>
+
+      <button onclick="registerMember()">Complete Registration & Pay</button>
+
+      <div style="text-align: center; margin-top: 30px">
+        To: <a href="/" style="color: #ff5f07">← Back to Home</a>
+        <!-- <a href="../index.html" style="color: #ff5f07">← Back to Home</a> -->
+      </div>
+    </div>
+
+    <script>
+      let selectedTier = "silver";
+
+      function selectTier(tier) {
+        selectedTier = tier;
+        document.querySelectorAll(".tier-card").forEach((card) => {
+          card.classList.remove("selected");
+        });
+        document.querySelector(`.tier-card.${tier}`).classList.add("selected");
+      }
+
+      function scanQRCode() {
+        const result = document.getElementById("scan-result");
+        result.innerHTML =
+          "📱 Camera opening...<br>Demo: Scanning gym equipment QR...";
+
+        setTimeout(() => {
+          result.innerHTML =
+            "✅ Scanned: TREADMILL #5<br>✅ Member check-in recorded";
+        }, 2000);
+      }
+
+      async function registerMember() {
+        const memberData = {
+          name: document.getElementById("fullName").value || "Demo User",
+          email: document.getElementById("email").value || "demo@example.com",
+          phone: document.getElementById("phone").value || "+27123456789",
+          tier: selectedTier,
+        };
+
+        try {
+          const response = await fetch(
+            // "http://localhost:3000/api/auth/register"
+            "/api/auth/register",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(memberData),
+            }
+          );
+
+          const data = await response.json();
+
+          if (data.success) {
+            alert(
+              `✅ Registration successful!\nMember ID: ${data.user.id}\nTier: ${data.user.tier}\n\nRedirecting to payment...`
+            );
+            // In real app: redirect to Paystack
+            window.location.href = "payment.html";
+          } else {
+            alert("Registration failed: " + (data.error || "Unknown error"));
+          }
+        } catch (error) {
+          alert("Registration error: " + error.message);
+        }
+      }
+    </script>
+  </body>
+</html>
